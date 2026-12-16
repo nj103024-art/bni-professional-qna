@@ -1027,7 +1027,14 @@ details.archive>summary,.snav,.ftin>div:first-child,.srow,.day,.oteam,.ogrp,
 .hcard .hi{background:transparent;padding:0;border-radius:0;color:var(--navy-3);margin:0 0 6px;width:18px;height:18px}
 .hcard b{font-size:16px;font-weight:600;color:var(--navy);letter-spacing:-.025em}
 .hcard span{font-size:12.5px;line-height:1.5}
-.hcard .hn{font-size:11px;padding-top:6px}
+.hcard .hn{font-size:13px;padding-top:8px;justify-content:space-between;gap:8px}
+.hcard .hnl{white-space:nowrap}
+.hcard.wide{grid-column:span 2}
+@media(max-width:700px){.hcard.wide{grid-column:span 1}}
+.hcard.wide b{font-size:19px}
+.hcard.wide span{font-size:14px}
+.hcard .hn i{font-style:normal;font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy)}
+.home .reveal{transition-delay:calc(var(--i,0) * 55ms)}
 .hcard span{color:var(--ink3);font-size:13px}
 .hcard .hn{color:var(--ink4);padding-top:10px}
 .hcard .hn .arr{color:var(--ink4)}
@@ -1283,6 +1290,23 @@ footer p{font-size:12.5px;color:var(--ink3);line-height:1.65}
 .hero{position:relative;background:var(--navy);border-bottom:0;isolation:isolate}
 .herobg{position:absolute;inset:0;z-index:0;overflow:hidden;background:var(--navy)}
 .herovid{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.72) contrast(1.04)}
+.heronet{position:absolute;inset:0;width:100%;height:100%;display:block}
+.heronet line{stroke:rgba(255,255,255,.22);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;
+  animation:netDraw 1.5s cubic-bezier(.33,0,.2,1) both;animation-delay:var(--d,0s)}
+.heronet circle{fill:rgba(255,255,255,.34);opacity:0;
+  animation:netNode .6s cubic-bezier(.22,.7,.28,1) both;animation-delay:var(--d,0s)}
+.heronet circle.acc{fill:var(--red)}
+.heronet circle.halo{fill:none;stroke:var(--red);stroke-width:1;opacity:0;
+  animation:netHalo 2.6s ease-out .1s infinite}
+@keyframes netDraw{to{stroke-dashoffset:0}}
+@keyframes netNode{from{opacity:0}to{opacity:1}}
+@keyframes netHalo{0%{opacity:.6;transform:scale(.5);transform-origin:602px 422px}
+  70%{opacity:0;transform:scale(1.9);transform-origin:602px 422px}
+  100%{opacity:0;transform:scale(1.9);transform-origin:602px 422px}}
+@media(prefers-reduced-motion:reduce){
+  .heronet line{stroke-dashoffset:0;animation:none}
+  .heronet circle{opacity:1;animation:none}
+  .heronet circle.halo{display:none}}
 .heroveil{position:absolute;inset:0;
   background:
     linear-gradient(180deg, rgba(10,16,30,.86) 0%, rgba(13,20,36,.80) 42%, rgba(16,24,42,.92) 100%),
@@ -1513,8 +1537,8 @@ footer{background:transparent;border:0;margin:0}
 
 <section class="hero">
   <div class="herobg" aria-hidden="true">
-    <video id="heroVid" class="herovid" poster="media/hero-poster.jpg" muted loop playsinline preload="none"></video>
     <span class="heroveil"></span>
+    <svg class="heronet" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="90" y1="430" x2="172" y2="352" pathLength="1" style="--d:0.15s"/><line x1="172" y1="352" x2="58" y2="252" pathLength="1" style="--d:0.20s"/><line x1="58" y1="252" x2="258" y2="196" pathLength="1" style="--d:0.26s"/><line x1="172" y1="352" x2="378" y2="332" pathLength="1" style="--d:0.32s"/><line x1="258" y1="196" x2="432" y2="152" pathLength="1" style="--d:0.37s"/><line x1="378" y1="332" x2="432" y2="152" pathLength="1" style="--d:0.43s"/><line x1="378" y1="332" x2="520" y2="252" pathLength="1" style="--d:0.48s"/><line x1="520" y1="252" x2="432" y2="152" pathLength="1" style="--d:0.54s"/><line x1="520" y1="252" x2="602" y2="422" pathLength="1" style="--d:0.59s"/><line x1="602" y1="422" x2="470" y2="462" pathLength="1" style="--d:0.65s"/><line x1="602" y1="422" x2="822" y2="332" pathLength="1" style="--d:0.70s"/><line x1="520" y1="252" x2="762" y2="122" pathLength="1" style="--d:0.76s"/><line x1="762" y1="122" x2="872" y2="212" pathLength="1" style="--d:0.81s"/><line x1="872" y1="212" x2="992" y2="142" pathLength="1" style="--d:0.86s"/><line x1="872" y1="212" x2="822" y2="332" pathLength="1" style="--d:0.92s"/><line x1="822" y1="332" x2="952" y2="382" pathLength="1" style="--d:0.97s"/><line x1="952" y1="382" x2="1092" y2="292" pathLength="1" style="--d:1.03s"/><line x1="952" y1="382" x2="1032" y2="472" pathLength="1" style="--d:1.08s"/><line x1="822" y1="332" x2="882" y2="462" pathLength="1" style="--d:1.14s"/><line x1="1092" y1="292" x2="992" y2="142" pathLength="1" style="--d:1.19s"/><line x1="1032" y1="472" x2="1142" y2="422" pathLength="1" style="--d:1.25s"/><line x1="952" y1="382" x2="1142" y2="422" pathLength="1" style="--d:1.30s"/><circle cx="90" cy="430" r="3.5" style="--d:0.45s"/><circle cx="172" cy="352" r="3.0" style="--d:0.52s"/><circle cx="58" cy="252" r="3.0" style="--d:0.59s"/><circle cx="258" cy="196" r="3.0" style="--d:0.66s"/><circle cx="432" cy="152" r="4.0" style="--d:0.73s"/><circle cx="520" cy="252" r="4.5" style="--d:0.80s"/><circle cx="378" cy="332" r="3.0" style="--d:0.87s"/><circle cx="602" cy="422" r="7.0" class="acc" style="--d:0.94s"/><circle cx="470" cy="462" r="3.0" style="--d:1.01s"/><circle cx="762" cy="122" r="4.0" style="--d:1.08s"/><circle cx="872" cy="212" r="4.5" style="--d:1.15s"/><circle cx="992" cy="142" r="3.0" style="--d:1.22s"/><circle cx="822" cy="332" r="4.0" style="--d:1.29s"/><circle cx="952" cy="382" r="4.0" style="--d:1.36s"/><circle cx="1092" cy="292" r="4.0" style="--d:1.43s"/><circle cx="882" cy="462" r="3.0" style="--d:1.50s"/><circle cx="1032" cy="472" r="3.0" style="--d:1.57s"/><circle cx="1142" cy="422" r="3.0" style="--d:1.64s"/><circle class="halo" cx="602" cy="422" r="20" style="--d:1.9s"/></svg>
   </div>
   <svg class="deco" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
@@ -6021,13 +6045,19 @@ const HOME_DESC = {
  '복장':'조찬에 어떤 옷을 입고 가야 하는지'
 };
 function buildHome(){
-  $('#home').innerHTML = CATS.filter(c=>c!=='전체').map(function(c){
+  const cards = CATS.filter(c=>c!=='전체').map(function(c){
     const n = activeRules().filter(r=>r.cat===c).length;
-    return '<button class="hcard spot reveal" type="button" data-cat="'+c+'">'+
-      icon(c,22,'hi')+'<b>'+c+'</b><span>'+HOME_DESC[c]+'</span>'+
-      '<span class="hn">조항 '+n+'개 <span class="arr">›</span></span></button>';
+    return {c:c, n:n};
+  });
+  const top2 = [...cards].sort((a,b)=>b.n-a.n).slice(0,2).map(x=>x.c);
+  $('#home').innerHTML = cards.map(function(x,i){
+    return '<button class="hcard spot reveal'+(top2.indexOf(x.c)>-1?' wide':'')+
+      '" type="button" data-cat="'+x.c+'" style="--i:'+i+'">'+
+      icon(x.c,22,'hi')+'<b>'+x.c+'</b><span>'+HOME_DESC[x.c]+'</span>'+
+      '<span class="hn"><span class="hnl">조항 <i data-count data-to="'+x.n+'">0</i>개</span><span class="arr">›</span></span></button>';
   }).join('');
   document.querySelectorAll('#home .hcard').forEach(b=> b.onclick = ()=> goCat(b.dataset.cat));
+  bindMotion();
   bindFX();
 }
 
