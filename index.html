@@ -1027,13 +1027,17 @@ details.archive>summary,.snav,.ftin>div:first-child,.srow,.day,.oteam,.ogrp,
 .hcard .hi{background:transparent;padding:0;border-radius:0;color:var(--navy-3);margin:0 0 6px;width:18px;height:18px}
 .hcard b{font-size:16px;font-weight:600;color:var(--navy);letter-spacing:-.025em}
 .hcard span{font-size:12.5px;line-height:1.5}
-.hcard .hn{font-size:13px;padding-top:8px;justify-content:space-between;gap:8px}
-.hcard .hnl{white-space:nowrap}
+.hcard .hn{font-size:13px;padding-top:10px;justify-content:space-between;gap:8px;align-items:flex-end}
+.hcard .hnl{white-space:nowrap;display:flex;align-items:baseline;gap:5px}
+.hcard .hnl i{font-style:normal;font-size:27px;font-weight:800;color:var(--navy);
+  letter-spacing:-.04em;line-height:1;font-variant-numeric:tabular-nums}
+.hcard .hnl em{font-style:normal;font-size:12.5px;font-weight:600;color:var(--ink4)}
+.hcard.wide .hnl i{font-size:34px}
+@media(hover:hover){.hcard:hover .hnl i{color:var(--red)}}
 .hcard.wide{grid-column:span 2}
 @media(max-width:700px){.hcard.wide{grid-column:span 1}}
 .hcard.wide b{font-size:19px}
 .hcard.wide span{font-size:14px}
-.hcard .hn i{font-style:normal;font-variant-numeric:tabular-nums;font-weight:700;color:var(--navy)}
 .home .reveal{transition-delay:calc(var(--i,0) * 55ms)}
 .hcard span{color:var(--ink3);font-size:13px}
 .hcard .hn{color:var(--ink4);padding-top:10px}
@@ -1129,7 +1133,7 @@ b,strong{font-weight:600}
 /* 히어로 : 좌 제목·검색 / 우 요약 (데스크톱 2단) */
 .hero{background:var(--surface);border-bottom:1px solid var(--line)}
 .heroin{display:grid;gap:var(--s7);max-width:1180px;padding:76px 28px 56px;align-items:start}
-@media(min-width:960px){.heroin{grid-template-columns:minmax(0,1fr) 300px;gap:72px;padding:88px 28px 64px}}
+@media(min-width:960px){.heroin{grid-template-columns:minmax(0,1fr) 392px;gap:56px;padding:88px 28px 64px}}
 @media(max-width:959px){.heroin{padding:48px 18px 36px;gap:var(--s5)}}
 .eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.2em;color:var(--navy-3)}
 .hero h1{font-size:42px;font-weight:600;line-height:1.2;letter-spacing:-.04em;margin:18px 0 14px;color:var(--navy)}
@@ -1290,23 +1294,6 @@ footer p{font-size:12.5px;color:var(--ink3);line-height:1.65}
 .hero{position:relative;background:var(--navy);border-bottom:0;isolation:isolate}
 .herobg{position:absolute;inset:0;z-index:0;overflow:hidden;background:var(--navy)}
 .herovid{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.72) contrast(1.04)}
-.heronet{position:absolute;inset:0;width:100%;height:100%;display:block}
-.heronet line{stroke:rgba(255,255,255,.22);stroke-width:1;stroke-dasharray:1;stroke-dashoffset:1;
-  animation:netDraw 1.5s cubic-bezier(.33,0,.2,1) both;animation-delay:var(--d,0s)}
-.heronet circle{fill:rgba(255,255,255,.34);opacity:0;
-  animation:netNode .6s cubic-bezier(.22,.7,.28,1) both;animation-delay:var(--d,0s)}
-.heronet circle.acc{fill:var(--red)}
-.heronet circle.halo{fill:none;stroke:var(--red);stroke-width:1;opacity:0;
-  animation:netHalo 2.6s ease-out .1s infinite}
-@keyframes netDraw{to{stroke-dashoffset:0}}
-@keyframes netNode{from{opacity:0}to{opacity:1}}
-@keyframes netHalo{0%{opacity:.6;transform:scale(.5);transform-origin:602px 422px}
-  70%{opacity:0;transform:scale(1.9);transform-origin:602px 422px}
-  100%{opacity:0;transform:scale(1.9);transform-origin:602px 422px}}
-@media(prefers-reduced-motion:reduce){
-  .heronet line{stroke-dashoffset:0;animation:none}
-  .heronet circle{opacity:1;animation:none}
-  .heronet circle.halo{display:none}}
 .heroveil{position:absolute;inset:0;
   background:
     linear-gradient(180deg, rgba(10,16,30,.86) 0%, rgba(13,20,36,.80) 42%, rgba(16,24,42,.92) 100%),
@@ -1340,6 +1327,26 @@ footer p{font-size:12.5px;color:var(--ink3);line-height:1.65}
 .heroside .hs-meet b{color:#fff}
 .heroside .hsdd{background:rgba(200,16,46,.9);color:#fff}
 .heroside .hssub{color:rgba(255,255,255,.66)}
+/* 규정 도식 카드 : 어두운 히어로 위의 흰 카드 */
+.heroside .hs-dg{background:#fff;border:0;border-radius:4px;padding:22px 22px 18px;
+  text-align:left;display:block;backdrop-filter:none;-webkit-backdrop-filter:none;
+  box-shadow:0 18px 40px -22px rgba(0,0,0,.55)}
+@media(max-width:959px){.heroside .hs-dg{grid-column:1/-1}}
+.heroside .hs-dg .hslbl{color:var(--red);font-weight:700;letter-spacing:.06em}
+.dgbars{display:flex;gap:6px;margin:15px 0 9px}
+.dgbars i{flex:1;text-align:center;padding:13px 4px;border-radius:3px;font-style:normal;
+  font-size:14px;font-weight:800;color:var(--navy);letter-spacing:-.02em;
+  transform-origin:left center;animation:dgBar .52s cubic-bezier(.3,0,.2,1) both;
+  animation-delay:calc(.3s + var(--i,0) * .09s)}
+.dgbars .b1{background:#E4F0E9}.dgbars .b2{background:#FBF0D8}
+.dgbars .b3{background:#F9E2E6}.dgbars .b4{background:var(--red);color:#fff}
+@keyframes dgBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.dgcap{display:flex;gap:6px}
+.dgcap span{flex:1;text-align:center;font-size:12px;color:var(--ink3);line-height:1.45}
+.dgnote{display:block;margin-top:16px;padding-top:13px;border-top:1px solid var(--line2);
+  font-size:13px;color:var(--ink2);line-height:1.7}
+.heroside .hs-dg .hsgo{display:block;margin-top:13px;color:var(--red);font-size:13px;font-weight:700}
+@media(prefers-reduced-motion:reduce){.dgbars i{animation:none}}
 .heroside button.hs:hover{background:rgba(255,255,255,.14)}
 .heroside .hsrow{color:rgba(255,255,255,.78);border-top-color:rgba(255,255,255,.14)}
 .heroside .hsrow:hover{color:#fff}
@@ -1538,7 +1545,6 @@ footer{background:transparent;border:0;margin:0}
 <section class="hero">
   <div class="herobg" aria-hidden="true">
     <span class="heroveil"></span>
-    <svg class="heronet" viewBox="0 0 1200 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><line x1="90" y1="430" x2="172" y2="352" pathLength="1" style="--d:0.15s"/><line x1="172" y1="352" x2="58" y2="252" pathLength="1" style="--d:0.20s"/><line x1="58" y1="252" x2="258" y2="196" pathLength="1" style="--d:0.26s"/><line x1="172" y1="352" x2="378" y2="332" pathLength="1" style="--d:0.32s"/><line x1="258" y1="196" x2="432" y2="152" pathLength="1" style="--d:0.37s"/><line x1="378" y1="332" x2="432" y2="152" pathLength="1" style="--d:0.43s"/><line x1="378" y1="332" x2="520" y2="252" pathLength="1" style="--d:0.48s"/><line x1="520" y1="252" x2="432" y2="152" pathLength="1" style="--d:0.54s"/><line x1="520" y1="252" x2="602" y2="422" pathLength="1" style="--d:0.59s"/><line x1="602" y1="422" x2="470" y2="462" pathLength="1" style="--d:0.65s"/><line x1="602" y1="422" x2="822" y2="332" pathLength="1" style="--d:0.70s"/><line x1="520" y1="252" x2="762" y2="122" pathLength="1" style="--d:0.76s"/><line x1="762" y1="122" x2="872" y2="212" pathLength="1" style="--d:0.81s"/><line x1="872" y1="212" x2="992" y2="142" pathLength="1" style="--d:0.86s"/><line x1="872" y1="212" x2="822" y2="332" pathLength="1" style="--d:0.92s"/><line x1="822" y1="332" x2="952" y2="382" pathLength="1" style="--d:0.97s"/><line x1="952" y1="382" x2="1092" y2="292" pathLength="1" style="--d:1.03s"/><line x1="952" y1="382" x2="1032" y2="472" pathLength="1" style="--d:1.08s"/><line x1="822" y1="332" x2="882" y2="462" pathLength="1" style="--d:1.14s"/><line x1="1092" y1="292" x2="992" y2="142" pathLength="1" style="--d:1.19s"/><line x1="1032" y1="472" x2="1142" y2="422" pathLength="1" style="--d:1.25s"/><line x1="952" y1="382" x2="1142" y2="422" pathLength="1" style="--d:1.30s"/><circle cx="90" cy="430" r="3.5" style="--d:0.45s"/><circle cx="172" cy="352" r="3.0" style="--d:0.52s"/><circle cx="58" cy="252" r="3.0" style="--d:0.59s"/><circle cx="258" cy="196" r="3.0" style="--d:0.66s"/><circle cx="432" cy="152" r="4.0" style="--d:0.73s"/><circle cx="520" cy="252" r="4.5" style="--d:0.80s"/><circle cx="378" cy="332" r="3.0" style="--d:0.87s"/><circle cx="602" cy="422" r="7.0" class="acc" style="--d:0.94s"/><circle cx="470" cy="462" r="3.0" style="--d:1.01s"/><circle cx="762" cy="122" r="4.0" style="--d:1.08s"/><circle cx="872" cy="212" r="4.5" style="--d:1.15s"/><circle cx="992" cy="142" r="3.0" style="--d:1.22s"/><circle cx="822" cy="332" r="4.0" style="--d:1.29s"/><circle cx="952" cy="382" r="4.0" style="--d:1.36s"/><circle cx="1092" cy="292" r="4.0" style="--d:1.43s"/><circle cx="882" cy="462" r="3.0" style="--d:1.50s"/><circle cx="1032" cy="472" r="3.0" style="--d:1.57s"/><circle cx="1142" cy="422" r="3.0" style="--d:1.64s"/><circle class="halo" cx="602" cy="422" r="20" style="--d:1.9s"/></svg>
   </div>
   <svg class="deco" viewBox="0 0 1200 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
     <defs>
@@ -5966,12 +5972,24 @@ function goCard(id){
 }
 
 
+/* 히어로 우측 맨 위 : 가장 많이 묻는 규정을 도식으로 */
+const HERO_DG =
+  '<button type="button" class="hs hs-dg" data-card="abs-limit">'+
+    '<span class="hslbl">가장 많이 묻는 규정 · 결석</span>'+
+    '<span class="dgbars">'+
+      '<i class="b1" style="--i:0">0~1회</i><i class="b2" style="--i:1">2회</i>'+
+      '<i class="b3" style="--i:2">3회</i><i class="b4" style="--i:3">4회~</i></span>'+
+    '<span class="dgcap"><span>괜찮습니다</span><span>컨트롤 레터</span>'+
+      '<span>여기까지 허용</span><span>전문분야 개방</span></span>'+
+    '<span class="dgnote">대리인을 보내면 결석이 아닙니다<br>단, 대리인도 6개월 3회까지입니다</span>'+
+    '<span class="hsgo">자세히 보기 ›</span></button>';
+
 /* 히어로 우측 : 다음 조찬 · 최근 변경 요약 */
 function buildHeroSide(){
   const box = $('#heroSide'); if(!box) return;
   const nx = (typeof nextMeet === 'function') ? nextMeet() : null;
   const up = UPDATES.slice(0, 2);
-  let h = '';
+  let h = HERO_DG;
   if(nx){
     const det = [];
     if(nx.f) det.push('피처 '+esc(nx.f));
@@ -6054,7 +6072,7 @@ function buildHome(){
     return '<button class="hcard spot reveal'+(top2.indexOf(x.c)>-1?' wide':'')+
       '" type="button" data-cat="'+x.c+'" style="--i:'+i+'">'+
       icon(x.c,22,'hi')+'<b>'+x.c+'</b><span>'+HOME_DESC[x.c]+'</span>'+
-      '<span class="hn"><span class="hnl">조항 <i data-count data-to="'+x.n+'">0</i>개</span><span class="arr">›</span></span></button>';
+      '<span class="hn"><span class="hnl"><i data-count data-to="'+x.n+'">0</i><em>개 조항</em></span><span class="arr">›</span></span></button>';
   }).join('');
   document.querySelectorAll('#home .hcard').forEach(b=> b.onclick = ()=> goCat(b.dataset.cat));
   bindMotion();
