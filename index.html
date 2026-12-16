@@ -1764,7 +1764,9 @@ const MEMBERS = [
   {n:'장호연', join:'23.09', due:'2027-08-31', r210:'27.03', itv:'27.06'},
   {n:'최진우', join:'23.09', due:'2027-08-31', r210:'27.03', itv:'27.06'},
   {n:'김정률', join:'23.09', due:'2027-08-31', r210:'27.03', itv:'27.06'},
-  {n:'김성숙', join:'26.09', due:'2027-08-30', r210:'27.03', itv:'27.06'}
+  {n:'김성숙', join:'26.09', due:'2027-08-30', r210:'27.03', itv:'27.06'},
+  {n:'차나진', join:'26.11', due:'2027-10-31', r210:'27.05', itv:'27.08'},
+  {n:'송병근', join:'26.12', due:'2027-11-30', r210:'27.06', itv:'27.09'}
 ];
 
 const CATS = ['전체','우리 챕터','출결','트래픽라이트','복장','대리인','출석인정','감사장','원투원','갱신','가입·탈퇴','타챕터·참관','멤버 지원'];
@@ -4781,7 +4783,7 @@ function drawMeetingDiagram(){
 /* ===================== 7기 조직도 ===================== */
 const PHOTO = {'박두호':'parkdh','김수지':'kimsj','김재현':'kimjh','이병진':'leebj','이우람':'leewr','배가은':'baege','김동운':'kimdw','정희진':'junghj','김일연':'kimiy',
  '안성민':'ansm','홍석강':'hongsg','김만식':'kimms','김은강':'kimek','장호연':'janghy','정주헌':'jungjh','박주영':'parkjy','강인혁':'kangih','김정률':'kimjr','최병문':'choibm',
- '이선혜':'leesh','최진우':'choijw','김해람':'kimhr','박성훈':'parksh','배기영':'baegy','염윤선':'yeomys','한지섭':'hanjs','배종우':'baejw','구춘길':'koock','김성숙':'kimss'};
+ '이선혜':'leesh','최진우':'choijw','김해람':'kimhr','박성훈':'parksh','배기영':'baegy','염윤선':'yeomys','한지섭':'hanjs','배종우':'baejw','구춘길':'koock','김성숙':'kimss','차나진':'chanj','송병근':'songbg'};
 function avatar(n, cls){
   const f = PHOTO[n];
   return f ? '<img class="'+(cls||'rav')+'" src="img/org/'+f+'.jpg" alt="'+esc(n)+'" loading="lazy">'
@@ -4801,7 +4803,7 @@ const ORG = {
     ['PR 코디','정주헌',['배종우']]
   ],
   /* 신입 멤버 — 새로 들어오면 이름만 추가하세요. 사진은 img/org/<영문id>.jpg, PHOTO에 매핑 */
-  newbies: ['김성숙']
+  newbies: ['김성숙','차나진','송병근']
 };
 function orgHTML(){
   const person = (r,n,cls) => '<div class="op '+(cls||'')+'">'+avatar(n,'oav')+'<span class="orl">'+esc(r)+'</span><b>'+esc(n)+'</b></div>';
@@ -5781,7 +5783,9 @@ const ROSTER = [
  {n:'박주영', co:'태하유통', sp:'식용란 도소매', role:'도어퍼슨팀', g:'fb', k:'계란 달걀 식자재 유통'},
  {n:'장호연', co:'간디자인', sp:'간판·사인물', role:'비지터 호스트 리더', g:'sp', k:'간판 사인 현수막 디자인'},
  {n:'김일연', co:'어웨이크아이디', sp:'인테리어', role:'멤버십위원회 · 리퍼럴', g:'sp', k:'인테리어 리모델링 시공 공사'},
- {n:'이우람', co:'멘토부동산중개법인', sp:'상가·사무실 임대차', role:'도어퍼슨 팀장', g:'sp', k:'부동산 상가 사무실 임대 중개'}
+ {n:'이우람', co:'멘토부동산중개법인', sp:'상가·사무실 임대차', role:'도어퍼슨 팀장', g:'sp', k:'부동산 상가 사무실 임대 중개'},
+ {n:'차나진', co:'백점에어컨청소', sp:'에어컨청소', role:'신입회원', g:'sp', k:'에어컨 청소 세척 냉난방 실외기 곰팡이 필터'},
+ {n:'송병근', co:'주식회사 이십구퍼', sp:'GEO', role:'신입회원', g:'mk', k:'GEO 생성형 AI 검색 최적화 챗GPT 노출 SEO 마케팅'}
 ];
 ROSTER.forEach(m=>{ m._s = norm(m.n+' '+m.co+' '+m.sp+' '+m.k); m._sp = norm(m.sp+' '+m.k); });
 const DIRECTOR = {n:'김수지', co:'드발롱(수지앤아티크)', role:'디렉터'};
