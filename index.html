@@ -1348,6 +1348,12 @@ footer p{font-size:12.5px;color:var(--ink3);line-height:1.65}
 .heroside .hs-dg .hsgo{display:block;margin-top:13px;color:var(--red);font-size:13px;font-weight:700}
 @media(prefers-reduced-motion:reduce){.dgbars i{animation:none}}
 .heroside button.hs:hover{background:rgba(255,255,255,.14)}
+/* 흰 도식 카드는 배경을 바꾸지 않고 살짝 떠오르게 */
+.heroside .hs-dg{transition:transform .2s cubic-bezier(.22,.7,.28,1),box-shadow .2s ease}
+.heroside button.hs-dg:hover{background:#fff;transform:translateY(-3px);
+  box-shadow:0 26px 54px -22px rgba(0,0,0,.6)}
+.heroside button.hs-dg:hover .hsgo{text-decoration:underline;text-underline-offset:3px}
+@media(prefers-reduced-motion:reduce){.heroside button.hs-dg:hover{transform:none}}
 .heroside .hsrow{color:rgba(255,255,255,.78);border-top-color:rgba(255,255,255,.14)}
 .heroside .hsrow:hover{color:#fff}
 .heroside .hsd{color:rgba(255,255,255,.45)}
